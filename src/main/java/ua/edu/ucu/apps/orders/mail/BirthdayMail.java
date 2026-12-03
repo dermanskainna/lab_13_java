@@ -1,9 +1,11 @@
 package ua.edu.ucu.apps.orders.mail;
 
-/** TODO: see MailTest and the README for the subject and the text. */
+/** Birthday letter template. */
 public class BirthdayMail implements MailTemplate {
     @Override
     public Mail create(Client client) {
-        throw new UnsupportedOperationException("TODO");
+        String body = MailTemplate.greeting(client)
+                + "\nHappy birthday! Wishing you joy and blooming flowers!";
+        return new Mail(client.getEmail(), "Happy birthday!", body);
     }
 }
